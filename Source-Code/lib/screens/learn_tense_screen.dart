@@ -4,6 +4,7 @@ import 'conversations_screen.dart';
 import 'future_tenses_screen.dart';
 import 'past_tenses_screen.dart';
 import 'present_tenses_screen.dart';
+import 'quick_reference_screen.dart';
 
 class LearnTenseScreen extends StatelessWidget {
   const LearnTenseScreen({super.key});
@@ -372,6 +373,18 @@ class LearnTenseScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.forum_outlined),
             label: const Text('Everyday Conversation Examples'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const QuickReferenceScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.table_chart_outlined),
+            label: const Text('All 12 Tenses Quick Reference'),
           ),
         ],
       ),
