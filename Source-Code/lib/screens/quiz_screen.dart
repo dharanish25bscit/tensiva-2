@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'random_quiz_screen.dart';
+
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
 
@@ -107,6 +109,18 @@ class _QuizScreenState extends State<QuizScreen> {
             style: theme.textTheme.bodyMedium?.copyWith(
               color: colors.onSurfaceVariant,
             ),
+          ),
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const RandomQuizScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.shuffle_rounded),
+            label: const Text('Generate Random Tense Questions'),
           ),
           if (_submitted) ...[
             const SizedBox(height: 16),
