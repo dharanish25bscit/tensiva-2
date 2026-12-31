@@ -1,0 +1,181 @@
+import 'package:material_ui/material_ui.dart';
+
+class LearnTenseScreen extends StatelessWidget {
+  const LearnTenseScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+        children: [
+          Text(
+            'Learn Tense',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Understand how verbs show time with simple examples.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: colors.primaryContainer,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.lightbulb_outline, color: colors.onPrimaryContainer),
+                    const SizedBox(width: 8),
+                    Text(
+                      'What is a Tense?',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colors.onPrimaryContainer,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'A tense tells us WHEN an action happens: in the past (already happened), '
+                  'in the present (happening now or regularly), or in the future (will happen later).',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: colors.onPrimaryContainer,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          const _TenseCard(
+            icon: Icons.history_rounded,
+            title: 'Past Tense',
+            description: 'Used for actions that already happened.',
+            examples: [
+              'I walked to school yesterday.',
+              'She finished her homework last night.',
+              'They played cricket on Sunday.',
+            ],
+          ),
+          const SizedBox(height: 14),
+          const _TenseCard(
+            icon: Icons.schedule_rounded,
+            title: 'Present Tense',
+            description: 'Used for actions happening now or every day.',
+            examples: [
+              'I walk to school every day.',
+              'She is reading a book right now.',
+              'The sun rises in the east.',
+            ],
+          ),
+          const SizedBox(height: 14),
+          const _TenseCard(
+            icon: Icons.rocket_launch_outlined,
+            title: 'Future Tense',
+            description: 'Used for actions that will happen later.',
+            examples: [
+              'I will walk to school tomorrow.',
+              'She will visit her grandmother next week.',
+              'They are going to start a new project.',
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TenseCard extends StatelessWidget {
+  const _TenseCard({
+    required this.icon,
+    required this.title,
+    required this.description,
+    required this.examples,
+  });
+
+  final IconData icon;
+  final String title;
+  final String description;
+  final List<String> examples;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(icon, color: colors.onSecondaryContainer),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        description,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            for (final example in examples)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.check_circle_outline, size: 18, color: colors.primary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        example,
+                        style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
