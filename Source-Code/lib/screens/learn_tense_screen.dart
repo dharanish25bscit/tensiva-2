@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'conversations_screen.dart';
 import 'future_tenses_screen.dart';
 import 'past_tenses_screen.dart';
 import 'present_tenses_screen.dart';
@@ -359,6 +360,18 @@ class LearnTenseScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const ConversationsScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.forum_outlined),
+            label: const Text('Everyday Conversation Examples'),
           ),
         ],
       ),
