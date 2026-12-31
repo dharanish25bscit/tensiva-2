@@ -4,6 +4,7 @@ import 'error_correction_screen.dart';
 import 'fill_in_blank_screen.dart';
 import 'matching_activity_screen.dart';
 import 'speaking_practice_screen.dart';
+import 'write_sentences_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key});
@@ -189,6 +190,18 @@ class _PracticeScreenState extends State<PracticeScreen> {
             },
             icon: const Icon(Icons.record_voice_over_outlined),
             label: const Text('Open Speaking Practice Section'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const WriteSentencesScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.create_outlined),
+            label: const Text('Write Your Own Sentences'),
           ),
           const SizedBox(height: 18),
           for (var i = 0; i < _exercises.length; i++) ...[
