@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'present_tenses_screen.dart';
+
 class LearnTenseScreen extends StatelessWidget {
   const LearnTenseScreen({super.key});
 
@@ -72,15 +74,22 @@ class LearnTenseScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          const _TenseCard(
+          _TenseCard(
             icon: Icons.schedule_rounded,
             title: 'Present Tense',
             description: 'Used for actions happening now or every day.',
-            examples: [
+            examples: const [
               'I walk to school every day.',
               'She is reading a book right now.',
               'The sun rises in the east.',
             ],
+            onExplore: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const PresentTensesScreen(),
+                ),
+              );
+            },
           ),
           const SizedBox(height: 14),
           const _TenseCard(
@@ -105,12 +114,14 @@ class _TenseCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.examples,
+    this.onExplore,
   });
 
   final IconData icon;
   final String title;
   final String description;
   final List<String> examples;
+  final VoidCallback? onExplore;
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +184,17 @@ class _TenseCard extends StatelessWidget {
                   ],
                 ),
               ),
+            if (onExplore != null) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: onExplore,
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                  label: const Text('Explore all 4 forms'),
+                ),
+              ),
+            ],
           ],
         ),
       ),
