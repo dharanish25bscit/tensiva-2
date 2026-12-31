@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'leaderboard_screen.dart';
+
 class ProgressScreen extends StatelessWidget {
   const ProgressScreen({super.key});
 
@@ -109,6 +111,18 @@ class ProgressScreen extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const LeaderboardScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.leaderboard_outlined),
+            label: const Text('View Leaderboard & Rankings'),
           ),
           const SizedBox(height: 22),
           Text(
