@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'admin_dashboard_screen.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
     super.key,
@@ -123,6 +125,18 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ],
             ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const AdminDashboardScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.admin_panel_settings_outlined),
+            label: const Text('Open Admin Dashboard'),
           ),
           if (onLogout != null) ...[
             const SizedBox(height: 20),
