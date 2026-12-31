@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'fill_in_blank_screen.dart';
+
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key});
 
@@ -136,6 +138,18 @@ class _PracticeScreenState extends State<PracticeScreen> {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 18),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const FillInBlankScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.text_fields_rounded),
+            label: const Text('Open Fill in the Blanks Exercise'),
           ),
           const SizedBox(height: 18),
           for (var i = 0; i < _exercises.length; i++) ...[
