@@ -7,6 +7,7 @@ import 'screens/history_screen.dart';
 import 'screens/learn_tense_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/practice_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'theme/app_theme.dart';
@@ -31,10 +32,11 @@ class _RainWaterAppState extends State<RainWaterApp> {
       const PracticeScreen(),
       const QuizScreen(),
       const ProgressScreen(),
-      const _MenuPlaceholderScreen(
-        icon: Icons.person_outline,
-        title: 'Profile',
-        subtitle: 'Manage your account and preferences.',
+      ProfileScreen(
+        onLogout: () => setState(() {
+          _isLoggedIn = false;
+          _selectedIndex = 0;
+        }),
       ),
     ];
 
