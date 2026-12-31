@@ -7,6 +7,7 @@ import 'screens/history_screen.dart';
 import 'screens/learn_tense_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/practice_screen.dart';
+import 'screens/quiz_screen.dart';
 import 'theme/app_theme.dart';
 
 class RainWaterApp extends StatefulWidget {
@@ -27,11 +28,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
       DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
       const LearnTenseScreen(),
       const PracticeScreen(),
-      const _MenuPlaceholderScreen(
-        icon: Icons.quiz_outlined,
-        title: 'Quiz',
-        subtitle: 'Test your knowledge with interactive quizzes.',
-      ),
+      const QuizScreen(),
       const _MenuPlaceholderScreen(
         icon: Icons.trending_up_outlined,
         title: 'Progress',
