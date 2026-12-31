@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/pronunciation_button.dart';
+
 class QuickReferenceScreen extends StatelessWidget {
   const QuickReferenceScreen({super.key});
 
@@ -94,12 +96,19 @@ class QuickReferenceScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 2),
-                            Text(
-                              'e.g. "${section.$2[i].$3}"',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                fontStyle: FontStyle.italic,
-                                color: colors.primary,
-                              ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    'e.g. "${section.$2[i].$3}"',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      fontStyle: FontStyle.italic,
+                                      color: colors.primary,
+                                    ),
+                                  ),
+                                ),
+                                PronunciationButton(text: section.$2[i].$3),
+                              ],
                             ),
                           ],
                         ),
