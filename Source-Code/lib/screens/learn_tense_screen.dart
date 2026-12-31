@@ -276,6 +276,90 @@ class LearnTenseScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: colors.tertiaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(Icons.help_outline, color: colors.onTertiaryContainer),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Question Formation',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              'Place the helping verb before the subject to ask questions.',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: colors.tertiaryContainer,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '(Wh-word) + Helping Verb + Subject + Main Verb + Object?',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colors.onTertiaryContainer,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    '• Simple Present: Does she read a book every day?',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Present Continuous: Are they playing football?',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Simple Past: Did he finish his project yesterday?',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Present Perfect: Have you completed the lesson?',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Simple Future: Will we visit the museum tomorrow?',
+                    style: TextStyle(height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
