@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'learning_levels_screen.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onCalculate});
 
@@ -113,6 +115,18 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 24),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const LearningLevelsScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.layers_outlined),
+            label: const Text('Choose Learning Level (Beginner / Intermediate / Advanced)'),
           ),
           const SizedBox(height: 24),
           Text(
