@@ -118,6 +118,85 @@ class LearnTenseScreen extends StatelessWidget {
               );
             },
           ),
+          const SizedBox(height: 18),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: colors.primaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(Icons.add_circle_outline, color: colors.onPrimaryContainer),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Positive Sentence Formation',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              'Statements that affirm an action or state.',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      'Subject + Helping Verb (if needed) + Main Verb + Object',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colors.onPrimaryContainer,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    '• Present: She reads a book every day.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Present Continuous: They are playing football.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Past: He finished his project yesterday.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Future: We will visit the museum tomorrow.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
