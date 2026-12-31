@@ -197,6 +197,85 @@ class LearnTenseScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 14),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: colors.errorContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(Icons.remove_circle_outline, color: colors.onErrorContainer),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Negative Sentence Formation',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              'Statements that deny or negate an action using "not".',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: colors.errorContainer,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      'Subject + Helping Verb + not + Main Verb + Object',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colors.onErrorContainer,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    '• Present: She does not read a book every day.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Present Continuous: They are not playing football.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Past: He did not finish his project yesterday.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    '• Future: We will not visit the museum tomorrow.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
