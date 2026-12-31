@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'past_tenses_screen.dart';
 import 'present_tenses_screen.dart';
 
 class LearnTenseScreen extends StatelessWidget {
@@ -63,15 +64,22 @@ class LearnTenseScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          const _TenseCard(
+          _TenseCard(
             icon: Icons.history_rounded,
             title: 'Past Tense',
             description: 'Used for actions that already happened.',
-            examples: [
+            examples: const [
               'I walked to school yesterday.',
               'She finished her homework last night.',
               'They played cricket on Sunday.',
             ],
+            onExplore: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const PastTensesScreen(),
+                ),
+              );
+            },
           ),
           const SizedBox(height: 14),
           _TenseCard(
