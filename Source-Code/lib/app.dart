@@ -7,6 +7,7 @@ import 'screens/history_screen.dart';
 import 'screens/learn_tense_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/practice_screen.dart';
+import 'screens/progress_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -29,11 +30,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
       const LearnTenseScreen(),
       const PracticeScreen(),
       const QuizScreen(),
-      const _MenuPlaceholderScreen(
-        icon: Icons.trending_up_outlined,
-        title: 'Progress',
-        subtitle: 'Track your learning streak, scores, and milestones.',
-      ),
+      const ProgressScreen(),
       const _MenuPlaceholderScreen(
         icon: Icons.person_outline,
         title: 'Profile',
