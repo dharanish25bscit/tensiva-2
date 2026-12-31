@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'learning_levels_screen.dart';
+import 'search_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onCalculate});
@@ -39,6 +40,18 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
+              IconButton.filledTonal(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const SearchScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.search_rounded),
+                tooltip: 'Search tenses, rules, and examples',
+              ),
+              const SizedBox(width: 8),
               CircleAvatar(
                 radius: 22,
                 backgroundColor: colors.primaryContainer,
