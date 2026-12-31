@@ -6,6 +6,7 @@ import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/learn_tense_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/practice_screen.dart';
 import 'theme/app_theme.dart';
 
 class RainWaterApp extends StatefulWidget {
@@ -25,11 +26,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
     final destinations = <Widget>[
       DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
       const LearnTenseScreen(),
-      const _MenuPlaceholderScreen(
-        icon: Icons.edit_note_outlined,
-        title: 'Practice',
-        subtitle: 'Sharpen your skills with guided tense exercises.',
-      ),
+      const PracticeScreen(),
       const _MenuPlaceholderScreen(
         icon: Icons.quiz_outlined,
         title: 'Quiz',
