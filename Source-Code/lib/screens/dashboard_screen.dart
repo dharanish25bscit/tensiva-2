@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ai_assistant_screen.dart';
 import 'learning_levels_screen.dart';
 import 'search_screen.dart';
 
@@ -140,6 +141,18 @@ class DashboardScreen extends StatelessWidget {
             },
             icon: const Icon(Icons.layers_outlined),
             label: const Text('Choose Learning Level (Beginner / Intermediate / Advanced)'),
+          ),
+          const SizedBox(height: 10),
+          FilledButton.tonalIcon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const AiAssistantScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.auto_awesome_rounded),
+            label: const Text('Ask AI Grammar Assistant'),
           ),
           const SizedBox(height: 24),
           Text(
