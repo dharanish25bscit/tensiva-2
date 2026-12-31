@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'error_correction_screen.dart';
 import 'fill_in_blank_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
@@ -150,6 +151,18 @@ class _PracticeScreenState extends State<PracticeScreen> {
             },
             icon: const Icon(Icons.text_fields_rounded),
             label: const Text('Open Fill in the Blanks Exercise'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const ErrorCorrectionScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.spellcheck_rounded),
+            label: const Text('Open Fix Tense Mistakes Exercise'),
           ),
           const SizedBox(height: 18),
           for (var i = 0; i < _exercises.length; i++) ...[
