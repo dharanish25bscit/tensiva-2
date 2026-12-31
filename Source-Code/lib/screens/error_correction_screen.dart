@@ -56,7 +56,7 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
   ];
 
   late final List<TextEditingController> _controllers;
-  bool _checked = false;
+  final Set<int> _checkedIndices = {};
 
   @override
   void initState() {
@@ -86,16 +86,21 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
 
   int get _score {
     var count = 0;
-    for (var i = 0; i < _items.length; i++) {
+    for (final i in _checkedIndices) {
       if (_isCorrect(i)) count++;
     }
     return count;
+  }
+
+  void _checkSingle(int index) {
+    setState(() => _checkedIndices.add(index));
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final allChecked = _checkedIndices.length == _items.length;
 
     return Scaffold(
       appBar: AppBar(
@@ -113,12 +118,12 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Rewrite each sentence with the correct tense form.',
+              'Rewrite each sentence and tap Check for immediate feedback and explanation.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
             ),
-            if (_checked) ...[
+            if (_checkedIndices.isNotEmpty) ...[
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(16),
@@ -131,7 +136,7 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
                     Icon(Icons.fact_check_outlined, color: colors.onPrimaryContainer),
                     const SizedBox(width: 12),
                     Text(
-                      'Score: $_score / ${_items.length}',
+                      'Score: $_score / ${_items.length} (${_checkedIndices.length} checked)',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w800,
                         color: colors.onPrimaryContainer,
@@ -149,21 +154,25 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
             const SizedBox(height: 6),
             FilledButton(
               onPressed: () {
-                if (_checked) {
+                if (allChecked) {
                   setState(() {
                     for (final c in _controllers) {
                       c.clear();
                     }
-                    _checked = false;
+                    _checkedIndices.clear();
                   });
                 } else {
-                  setState(() => _checked = true);
+                  setState(() {
+                    for (var i = 0; i < _items.length; i++) {
+                      _checkedIndices.add(i);
+                    }
+                  });
                 }
               },
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: Text(_checked ? 'Try Again' : 'Check Corrections'),
+              child: Text(allChecked ? 'Try Again' : 'Check All Corrections'),
             ),
           ],
         ),
@@ -174,7 +183,8 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
   Widget _buildItemCard(BuildContext context, int index, _ErrorItem item) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final correct = _checked && _isCorrect(index);
+    final isChecked = _checkedIndices.contains(index);
+    final correct = isChecked && _isCorrect(index);
 
     return Card(
       child: Padding(
@@ -201,37 +211,59 @@ class _ErrorCorrectionScreenState extends State<ErrorCorrectionScreen> {
             const SizedBox(height: 12),
             TextField(
               controller: _controllers[index],
-              enabled: !_checked,
+              enabled: !isChecked,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _checkSingle(index),
               decoration: const InputDecoration(
                 labelText: 'Type the corrected sentence',
                 border: OutlineInputBorder(),
               ),
             ),
-            if (_checked) ...[
-              const SizedBox(height: 10),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    correct ? Icons.check_circle : Icons.cancel,
-                    size: 18,
-                    color: correct ? Colors.green : colors.error,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      correct
-                          ? 'Correct! ${item.explanation}'
-                          : 'Correction: "${item.correctedSentence}"\n${item.explanation}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        height: 1.35,
-                        color: correct ? Colors.green.shade700 : colors.onSurfaceVariant,
+            const SizedBox(height: 10),
+            if (!isChecked)
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton.tonal(
+                  onPressed: () => _checkSingle(index),
+                  child: const Text('Check'),
+                ),
+              )
+            else
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: correct
+                      ? Colors.green.withValues(alpha: 0.12)
+                      : colors.errorContainer.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      correct ? Icons.check_circle : Icons.cancel,
+                      size: 18,
+                      color: correct ? Colors.green.shade700 : colors.error,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        correct
+                            ? 'Correct! ${item.explanation}'
+                            : 'Correction: "${item.correctedSentence}"\n${item.explanation}',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          height: 1.35,
+                          fontWeight: FontWeight.w600,
+                          color: correct
+                              ? Colors.green.shade800
+                              : colors.onErrorContainer,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ],
           ],
         ),
       ),
