@@ -24,7 +24,7 @@ class PresentTensesScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Learn the structure, usage, and simple examples for each form.',
+              'Definition, structure, rules, and examples for each form.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
@@ -32,8 +32,13 @@ class PresentTensesScreen extends StatelessWidget {
             const SizedBox(height: 20),
             const _PresentTenseCard(
               title: 'Simple Present',
-              formula: 'Subject + Base Verb (+ s/es)',
-              usage: 'Used for habits, daily routines, and general facts.',
+              definition: 'Describes habits, daily routines, repeated actions, and universal truths.',
+              structure: 'Subject + Base Verb (+ s/es)',
+              rules: [
+                'Add -s or -es to the verb for he, she, it, or singular subjects.',
+                'Use do/does for questions and negatives (do not / does not).',
+                'Often used with words like always, usually, every day, and often.',
+              ],
               examples: [
                 'I read every morning.',
                 'She works at a bank.',
@@ -43,8 +48,13 @@ class PresentTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _PresentTenseCard(
               title: 'Present Continuous',
-              formula: 'Subject + am/is/are + Verb-ing',
-              usage: 'Used for actions happening right now or around now.',
+              definition: 'Describes actions happening right now or temporary actions around the present.',
+              structure: 'Subject + am/is/are + Verb-ing',
+              rules: [
+                'Use am with I; is with he/she/it; are with you/we/they.',
+                'Drop the final -e before adding -ing (make → making).',
+                'Do not usually use with stative verbs like know, believe, or want.',
+              ],
               examples: [
                 'I am studying English right now.',
                 'He is playing football.',
@@ -54,8 +64,13 @@ class PresentTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _PresentTenseCard(
               title: 'Present Perfect',
-              formula: 'Subject + have/has + Past Participle (V3)',
-              usage: 'Used for past actions with a result or connection to the present.',
+              definition: 'Describes past actions that have a result or connection to the present.',
+              structure: 'Subject + have/has + Past Participle (V3)',
+              rules: [
+                'Use has with he/she/it; have with I/you/we/they.',
+                'Do not mention a specific finished past time (like yesterday).',
+                'Often used with already, just, yet, ever, never, since, and for.',
+              ],
               examples: [
                 'I have finished my homework.',
                 'She has visited London.',
@@ -65,8 +80,13 @@ class PresentTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _PresentTenseCard(
               title: 'Present Perfect Continuous',
-              formula: 'Subject + have/has been + Verb-ing',
-              usage: 'Used for actions that started in the past and are still continuing now.',
+              definition: 'Describes actions that started in the past and are still continuing now.',
+              structure: 'Subject + have/has been + Verb-ing',
+              rules: [
+                'Use has been with he/she/it; have been with I/you/we/they.',
+                'Use since for a starting point (since morning) and for for a duration (for two hours).',
+                'Focuses on the duration or ongoing nature of the action.',
+              ],
               examples: [
                 'I have been reading for two hours.',
                 'It has been raining since morning.',
@@ -83,14 +103,16 @@ class PresentTensesScreen extends StatelessWidget {
 class _PresentTenseCard extends StatelessWidget {
   const _PresentTenseCard({
     required this.title,
-    required this.formula,
-    required this.usage,
+    required this.definition,
+    required this.structure,
+    required this.rules,
     required this.examples,
   });
 
   final String title;
-  final String formula;
-  final String usage;
+  final String definition;
+  final String structure;
+  final List<String> rules;
   final List<String> examples;
 
   @override
@@ -110,7 +132,28 @@ class _PresentTenseCard extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
+            Text(
+              'Definition',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              definition,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Structure',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -119,21 +162,48 @@ class _PresentTenseCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                formula,
+                structure,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colors.onPrimaryContainer,
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Text(
-              usage,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
+              'Rules',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
+            for (final rule in rules)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.rule_outlined, size: 17, color: colors.secondary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        rule,
+                        style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 8),
+            Text(
+              'Examples',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
             for (final example in examples)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),

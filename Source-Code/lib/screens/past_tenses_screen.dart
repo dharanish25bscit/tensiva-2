@@ -24,7 +24,7 @@ class PastTensesScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Learn the structure, usage, and simple examples for each form.',
+              'Definition, structure, rules, and examples for each form.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
@@ -32,8 +32,13 @@ class PastTensesScreen extends StatelessWidget {
             const SizedBox(height: 20),
             const _PastTenseCard(
               title: 'Simple Past',
-              formula: 'Subject + Past Verb (V2)',
-              usage: 'Used for completed actions at a specific time in the past.',
+              definition: 'Describes completed actions that happened at a specific time in the past.',
+              structure: 'Subject + Past Verb (V2)',
+              rules: [
+                'Add -ed to regular verbs (walk → walked); learn irregular verbs (go → went).',
+                'Use did / did not + base verb for questions and negatives.',
+                'Often used with yesterday, last night, ago, and in 2020.',
+              ],
               examples: [
                 'I visited my friend yesterday.',
                 'She cooked dinner last night.',
@@ -43,8 +48,13 @@ class PastTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _PastTenseCard(
               title: 'Past Continuous',
-              formula: 'Subject + was/were + Verb-ing',
-              usage: 'Used for ongoing actions that were happening at a past moment.',
+              definition: 'Describes an ongoing action that was happening at a specific moment in the past.',
+              structure: 'Subject + was/were + Verb-ing',
+              rules: [
+                'Use was with I/he/she/it; were with you/we/they.',
+                'Often paired with Simple Past using when or while.',
+                'Shows an action in progress before or during another event.',
+              ],
               examples: [
                 'I was reading when the phone rang.',
                 'She was walking to school at 8 AM.',
@@ -54,8 +64,13 @@ class PastTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _PastTenseCard(
               title: 'Past Perfect',
-              formula: 'Subject + had + Past Participle (V3)',
-              usage: 'Used for an action completed before another past action.',
+              definition: 'Describes an action that was completed before another action or time in the past.',
+              structure: 'Subject + had + Past Participle (V3)',
+              rules: [
+                'Use had with all subjects (I, you, he, she, it, we, they).',
+                'Always use the past participle (V3) form of the main verb.',
+                'Often used with before, after, already, and by the time.',
+              ],
               examples: [
                 'I had finished my homework before dinner.',
                 'The train had left when we arrived.',
@@ -65,8 +80,13 @@ class PastTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _PastTenseCard(
               title: 'Past Perfect Continuous',
-              formula: 'Subject + had been + Verb-ing',
-              usage: 'Used for an ongoing action that started and continued up to another past time.',
+              definition: 'Describes an ongoing action that continued up to another point in the past.',
+              structure: 'Subject + had been + Verb-ing',
+              rules: [
+                'Use had been with all subjects.',
+                'Use for to show duration and since to show the starting point.',
+                'Emphasizes how long the earlier action had been happening.',
+              ],
               examples: [
                 'I had been studying for two hours before the power went out.',
                 'She had been waiting for a long time.',
@@ -83,14 +103,16 @@ class PastTensesScreen extends StatelessWidget {
 class _PastTenseCard extends StatelessWidget {
   const _PastTenseCard({
     required this.title,
-    required this.formula,
-    required this.usage,
+    required this.definition,
+    required this.structure,
+    required this.rules,
     required this.examples,
   });
 
   final String title;
-  final String formula;
-  final String usage;
+  final String definition;
+  final String structure;
+  final List<String> rules;
   final List<String> examples;
 
   @override
@@ -110,7 +132,28 @@ class _PastTenseCard extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
+            Text(
+              'Definition',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              definition,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Structure',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -119,21 +162,48 @@ class _PastTenseCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                formula,
+                structure,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colors.onPrimaryContainer,
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Text(
-              usage,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
+              'Rules',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
+            for (final rule in rules)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.rule_outlined, size: 17, color: colors.secondary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        rule,
+                        style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 8),
+            Text(
+              'Examples',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
             for (final example in examples)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),

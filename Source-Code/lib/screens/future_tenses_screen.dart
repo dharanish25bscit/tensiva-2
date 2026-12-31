@@ -24,7 +24,7 @@ class FutureTensesScreen extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Learn the structure, usage, and simple examples for each form.',
+              'Definition, structure, rules, and examples for each form.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colors.onSurfaceVariant,
               ),
@@ -32,8 +32,13 @@ class FutureTensesScreen extends StatelessWidget {
             const SizedBox(height: 20),
             const _FutureTenseCard(
               title: 'Simple Future',
-              formula: 'Subject + will + Base Verb',
-              usage: 'Used for actions, decisions, or predictions about the future.',
+              definition: 'Describes actions, promises, quick decisions, or predictions about the future.',
+              structure: 'Subject + will + Base Verb',
+              rules: [
+                'Use will + base verb (no -s, -ed, or -ing) for all subjects.',
+                'Use will not (won\'t) for negative sentences.',
+                'Place will before the subject to form questions.',
+              ],
               examples: [
                 'I will call you tomorrow.',
                 'She will visit her parents next week.',
@@ -43,8 +48,13 @@ class FutureTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _FutureTenseCard(
               title: 'Future Continuous',
-              formula: 'Subject + will be + Verb-ing',
-              usage: 'Used for ongoing actions that will be happening at a future time.',
+              definition: 'Describes an ongoing action that will be in progress at a specific time in the future.',
+              structure: 'Subject + will be + Verb-ing',
+              rules: [
+                'Use will be + verb-ing for all subjects.',
+                'Use will not be (won\'t be) for negatives.',
+                'Often used with future time markers like at 8 PM tomorrow or this time next week.',
+              ],
               examples: [
                 'I will be studying at 8 PM tonight.',
                 'He will be traveling to Delhi tomorrow.',
@@ -54,8 +64,13 @@ class FutureTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _FutureTenseCard(
               title: 'Future Perfect',
-              formula: 'Subject + will have + Past Participle (V3)',
-              usage: 'Used for an action that will be completed before a specific future time.',
+              definition: 'Describes an action that will be completed before a specific time or event in the future.',
+              structure: 'Subject + will have + Past Participle (V3)',
+              rules: [
+                'Use will have + past participle (V3) for all subjects.',
+                'Commonly used with by, by the time, and before.',
+                'Focuses on completion prior to a future deadline.',
+              ],
               examples: [
                 'I will have finished my project by Friday.',
                 'She will have graduated by next year.',
@@ -65,8 +80,13 @@ class FutureTensesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             const _FutureTenseCard(
               title: 'Future Perfect Continuous',
-              formula: 'Subject + will have been + Verb-ing',
-              usage: 'Used to show how long an ongoing action will have lasted at a future time.',
+              definition: 'Shows how long an ongoing action will have continued at a specific point in the future.',
+              structure: 'Subject + will have been + Verb-ing',
+              rules: [
+                'Use will have been + verb-ing for all subjects.',
+                'Usually paired with by ... for ... to express duration.',
+                'Highlights the continuous effort leading up to a future moment.',
+              ],
               examples: [
                 'By June, I will have been learning English for a year.',
                 'She will have been working here for five years next month.',
@@ -83,14 +103,16 @@ class FutureTensesScreen extends StatelessWidget {
 class _FutureTenseCard extends StatelessWidget {
   const _FutureTenseCard({
     required this.title,
-    required this.formula,
-    required this.usage,
+    required this.definition,
+    required this.structure,
+    required this.rules,
     required this.examples,
   });
 
   final String title;
-  final String formula;
-  final String usage;
+  final String definition;
+  final String structure;
+  final List<String> rules;
   final List<String> examples;
 
   @override
@@ -110,7 +132,28 @@ class _FutureTenseCard extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
+            Text(
+              'Definition',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              definition,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Structure',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -119,21 +162,48 @@ class _FutureTenseCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                formula,
+                structure,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colors.onPrimaryContainer,
                 ),
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Text(
-              usage,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.onSurfaceVariant,
+              'Rules',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
+            for (final rule in rules)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.rule_outlined, size: 17, color: colors.secondary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        rule,
+                        style: theme.textTheme.bodyMedium?.copyWith(height: 1.35),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 8),
+            Text(
+              'Examples',
+              style: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: colors.primary,
+              ),
+            ),
+            const SizedBox(height: 6),
             for (final example in examples)
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
