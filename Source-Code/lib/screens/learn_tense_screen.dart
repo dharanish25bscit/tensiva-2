@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'future_tenses_screen.dart';
 import 'past_tenses_screen.dart';
 import 'present_tenses_screen.dart';
 
@@ -100,15 +101,22 @@ class LearnTenseScreen extends StatelessWidget {
             },
           ),
           const SizedBox(height: 14),
-          const _TenseCard(
+          _TenseCard(
             icon: Icons.rocket_launch_outlined,
             title: 'Future Tense',
             description: 'Used for actions that will happen later.',
-            examples: [
+            examples: const [
               'I will walk to school tomorrow.',
               'She will visit her grandmother next week.',
               'They are going to start a new project.',
             ],
+            onExplore: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const FutureTensesScreen(),
+                ),
+              );
+            },
           ),
         ],
       ),
